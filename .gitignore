@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+
+# Environment
+.env
+
+# Generated outputs (keep templates, ignore runtime files)
+claims_data.xlsx
+claims_summary.xlsx
+llm_logs.json
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
