@@ -264,6 +264,9 @@ def generate_prefab_dashboard(motor_results_json: str, property_results_json: st
     motor_ibnr_series = motor_res.get("ibnr", [])
     prop_ibnr_series = prop_res.get("ibnr", [])
     
+    motor_vol = motor_res.get("volume_factors") or motor_res.get("selected_factors") or []
+    prop_vol = prop_res.get("volume_factors") or prop_res.get("selected_factors") or []
+    
     # Build chart data rows — one dict per accident year with motor + property IBNR
     chart_rows = [
         {"ay": ay_list[i], "motor": round(motor_ibnr_series[i], 2), "property": round(prop_ibnr_series[i], 2)}
@@ -298,6 +301,7 @@ from prefab_ui.components import (
     Badge, Card, CardContent, CardHeader, CardTitle, Column, H1, H2, H3, Muted, Row, Tab, Tabs, Text, Table
 )
 from prefab_ui.components.charts import BarChart, ChartSeries
+CustomCSS = ""
 
 with PrefabApp(css_class="max-w-5xl mx-auto p-6") as app:
     with Card():
@@ -327,7 +331,7 @@ with PrefabApp(css_class="max-w-5xl mx-auto p-6") as app:
                             series=[
                                 ChartSeries(data_key="motor", label="Motor"),
                                 ChartSeries(data_key="property", label="Property")
-                            ]
+                             ]
                         )
                 
                 with Tab('Motor LOB', value='motor'):
@@ -340,7 +344,7 @@ with PrefabApp(css_class="max-w-5xl mx-auto p-6") as app:
                         
                         H3("Development Factors (Age-to-Age)")
                         with Row(gap=2):
-                            for idx, f in enumerate({motor_res.get('volume_factors')}):
+                            for idx, f in enumerate({motor_vol}):
                                 with Card(css_class="p-3"):
                                     Muted(f"Lag {{idx}} -> {{idx+1}}")
                                     Text(f"{{f:.4f}}")
@@ -355,7 +359,7 @@ with PrefabApp(css_class="max-w-5xl mx-auto p-6") as app:
                         
                         H3("Development Factors (Age-to-Age)")
                         with Row(gap=2):
-                            for idx, f in enumerate({prop_res.get('volume_factors')}):
+                            for idx, f in enumerate({prop_vol}):
                                 with Card(css_class="p-3"):
                                     Muted(f"Lag {{idx}} -> {{idx+1}}")
                                     Text(f"{{f:.4f}}")

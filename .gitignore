@@ -3,7 +3,9 @@ __pycache__/
 *.py[cod]
 *.pyo
 .venv/
+.venv-win/
 *.egg-info/
+
 
 # Environment
 .env
@@ -19,3 +21,19 @@ llm_logs.json
 # IDE
 .vscode/
 .idea/
+
+# Large media files
+*.mp4
+Video.mp4
+
+# Databases
+*.db
+*.sqlite
+
+# Downloads & Temp
+_Download/
+
+# UUID-named scripts/logs
+*-*-*-*-*.py
+*-*-*-*-*.md
+
